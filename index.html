@@ -1,0 +1,331 @@
+<!DOCTYPE html> 
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Aprendiendo con Liam</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: url('imagenes/depositphotos.jpg') no-repeat center center fixed; /* 🌄 Fondo llamativo */
+      background-size: cover;
+      overflow-x: hidden;
+      position: relative; /* necesario para el confeti */
+    }
+    section {
+      margin: 20px;
+      padding: 20px;
+      background: rgba(255,255,255,0.8);
+      border-radius: 15px;
+      position: relative;
+      z-index: 1; /* confeti encima */
+    }
+    img {
+      width: 120px;
+      height: 120px;
+      margin: 10px;
+    }
+    /* 🌟 Botones más grandes y en horizontal */
+    .botones {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 15px;
+      margin-top: 15px;
+    }
+    button {
+      padding: 20px 40px;
+      font-size: 22px;
+      border-radius: 15px;
+      border: none;
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover {
+      background-color: #45a049;
+    }
+    h2 { color: #333; }
+
+    /* 🌟 Confeti */
+    .confeti {
+      position: fixed;
+      width: 10px;
+      height: 10px;
+      background-color: red;
+      top: -10px;
+      z-index: 9999;
+      pointer-events: none;
+      opacity: 0.7;
+      animation: caer linear forwards;
+    }
+    @keyframes caer {
+      to { transform: translateY(100vh) rotate(360deg); }
+    }
+
+    /* 🔥 Mini juegos más grandes */
+    .botones.juegos button {
+      padding: 30px 60px; /* más grandes */
+      font-size: 26px;   /* letra más grande */
+    }
+  </style>
+</head>
+<body>
+<h1>🌟 Aprendamos Jugando con Liam 🌟</h1>
+
+<!-- 🎶 Música 3 Canciones -->
+<section>
+  <h2>🎵 Música</h2>
+  <div class="botones">
+    <button onclick="reproducirMusica()">▶️ Reproducir 3 Canciones</button>
+    <button onclick="siguienteCancion()">⏭️ Siguiente Canción</button>
+    <button onclick="pausarMusica()">⏸️ Pausar</button> <!-- ✅ NUEVO BOTÓN DE PAUSA -->
+  </div>
+
+  <audio id="musica1" src="musica/ChuChu Ua.mp3"></audio> <!-- 🎵 Canción 1 -->
+  <audio id="musica2" src="musica/Biper y sus amigos - El Patito Juan.mp3"></audio> <!-- 🎵 Canción 2 -->
+  <audio id="musica3" src="musica/🦖¡Roar! Tiranosaurio Rex.mp3"></audio> <!-- 🎵 Canción 3 -->
+</section>
+
+<!-- 🎨 Colores -->
+<section>
+  <h2>🎨 Colores</h2>
+  <div class="botones">
+    <button onclick="document.getElementById('sonidoRojo').play()">Rojo 🔴</button>
+    <button onclick="document.getElementById('sonidoAzul').play()">Azul 🔵</button>
+    <button onclick="document.getElementById('sonidoVerde').play()">Verde 🟢</button>
+    <button onclick="document.getElementById('sonidoAmarillo').play()">Amarillo 🟡</button>
+    <button onclick="document.getElementById('sonidoMorado').play()">Morado 🟣</button>
+    <button onclick="document.getElementById('sonidoRosa').play()">Rosa 🌸</button>
+  </div>
+
+  <audio id="sonidoRojo" src="sonidos/color rojo.mp3"></audio> 
+  <audio id="sonidoAzul" src="sonidos/color azul.mp3"></audio> 
+  <audio id="sonidoVerde" src="sonidos/color verde.mp3"></audio>
+  <audio id="sonidoAmarillo" src="sonidos/ese es amarillo.mp3"></audio>
+  <audio id="sonidoMorado" src="sonidos/este es morado.mp3"></audio>
+  <audio id="sonidoRosa" src="sonidos/es es rosado.mp3"></audio>
+</section>
+
+<!-- 🔤 Vocales -->
+<section>
+  <h2>🔤 Vocales</h2>
+  <div class="botones">
+    <button onclick="document.getElementById('vocalA').play()">A</button>
+    <button onclick="document.getElementById('vocalE').play()">E</button>
+    <button onclick="document.getElementById('vocalI').play()">I</button>
+    <button onclick="document.getElementById('vocalO').play()">O</button>
+    <button onclick="document.getElementById('vocalU').play()">U</button>
+  </div>
+
+  <audio id="vocalA" src="sonidos/LETRA A.mp3"></audio>
+  <audio id="vocalE" src="sonidos/LETRA E.mp3"></audio>
+  <audio id="vocalI" src="sonidos/LETRA I.mp3"></audio>
+  <audio id="vocalO" src="sonidos/LETRA O.mp3"></audio>
+  <audio id="vocalU" src="sonidos/LETRA U.mp3"></audio>
+</section>
+
+<!-- 🔢 Números -->
+<section>
+  <h2>🔢 Números</h2>
+  <div class="botones">
+    <button onclick="document.getElementById('num1').play()">1</button>
+    <button onclick="document.getElementById('num2').play()">2</button>
+    <button onclick="document.getElementById('num3').play()">3</button>
+    <button onclick="document.getElementById('num4').play()">4</button>
+    <button onclick="document.getElementById('num5').play()">5</button>
+    <button onclick="document.getElementById('num6').play()">6</button>
+    <button onclick="document.getElementById('num7').play()">7</button>
+    <button onclick="document.getElementById('num8').play()">8</button>
+    <button onclick="document.getElementById('num9').play()">9</button>
+    <button onclick="document.getElementById('num10').play()">10</button>
+  </div>
+
+  <audio id="num1" src="sonidos/NUMERO 1.mp3"></audio>
+  <audio id="num2" src="sonidos/NUMERO 2.mp3"></audio>
+  <audio id="num3" src="sonidos/NUMERO 3.mp3"></audio>
+  <audio id="num4" src="sonidos/NUMERO 4.mp3"></audio>
+  <audio id="num5" src="sonidos/NUMERO 5.mp3"></audio>
+  <audio id="num6" src="sonidos/NUMERO 6.mp3"></audio>
+  <audio id="num7" src="sonidos/NUMERO 7.mp3"></audio>
+  <audio id="num8" src="sonidos/NUMERO 8.mp3"></audio>
+  <audio id="num9" src="sonidos/NUMERO 9.mp3"></audio>
+  <audio id="num10" src="sonidos/NUMERO 10.mp3"></audio>
+</section>
+
+<!-- 🍎 Frutas -->
+<section>
+  <h2>🍎 Frutas</h2>
+  <div class="botones">
+    <div>
+      <img src="imagenes/istockphoto-2174175096-612x612.jpg" alt="Manzana"> <!-- Imagen Manzana -->
+      <button onclick="document.getElementById('sonidoManzana').play()">Sonido Manzana</button>
+      <audio id="sonidoManzana" src="sonidos/fruta manzana.mp3"></audio>
+    </div>
+    <div>
+      <img src="imagenes/istockphoto-2220908085-1024x1024.jpg" alt="Plátano"> <!-- Imagen Plátano -->
+      <button onclick="document.getElementById('sonidoPlatano').play()">Sonido Plátano</button>
+      <audio id="sonidoPlatano" src="sonidos/fruta platano.mp3"></audio>
+    </div>
+    <div>
+      <img src="imagenes/naranja.jpg" alt="Naranja"> <!-- Imagen Naranja -->
+      <button onclick="document.getElementById('sonidoNaranja').play()">Sonido Naranja</button>
+      <audio id="sonidoNaranja" src="sonidos/fruta naranja.mp3"></audio>
+    </div>
+  </div>
+</section>
+
+<!-- 🐾 Animales -->
+<section>
+  <h2>🐾 Animales</h2>
+  <div class="botones">
+    <div>
+      <img src="imagenes/perro.jpg" alt="Perro"> <!-- Imagen Perro -->
+      <button onclick="document.getElementById('sonidoPerro').play()">Ladrido 🐶</button>
+      <audio id="sonidoPerro" src="sonidos/sonido de perro.mp3"></audio>
+    </div>
+    <div>
+      <img src="imagenes/gato.jpg" alt="Gato"> <!-- Imagen Gato -->
+      <button onclick="document.getElementById('sonidoGato').play()">Maullido 🐱</button>
+      <audio id="sonidoGato" src="sonidos/sonido de gato.mp3"></audio>
+    </div>
+    <div>
+      <img src="imagenes/vaca.jpg" alt="Vaca"> <!-- Imagen Vaca -->
+      <button onclick="document.getElementById('sonidoVaca').play()">Muuu 🐮</button>
+      <audio id="sonidoVaca" src="sonidos/sonido de vaca.mp3"></audio>
+    </div>
+    <div>
+      <img src="imagenes/dinosaurio.jpg" alt="Dinosaurio"> <!-- Imagen Dinosaurio -->
+      <button onclick="document.getElementById('sonidoDino').play()">Rugido 🦖</button>
+      <audio id="sonidoDino" src="sonidos/sonido de dinosaurio.mp3"></audio>
+    </div>
+  </div>
+</section>
+
+<!-- 🚗 Medios de transporte -->
+<section>
+  <h2>🚗 Medios de Transporte</h2>
+  <div class="botones">
+    <div>
+      <img src="imagenes/carro.jpg" alt="Carro"> <!-- Imagen Carro -->
+      <button onclick="document.getElementById('sonidoCarro').play()">Carro 🚗</button>
+      <audio id="sonidoCarro" src="sonidos/sonido de carro.mp3"></audio>
+    </div>
+    <div>
+      <img src="imagenes/avion.jpg" alt="Avión"> <!-- Imagen Avión -->
+      <button onclick="document.getElementById('sonidoAvion').play()">Avión ✈️</button>
+      <audio id="sonidoAvion" src="sonidos/sonido de avion.mp3"></audio>
+    </div>
+    <div>
+      <img src="imagenes/treen.jpg" alt="Tren"> <!-- Imagen Tren -->
+      <button onclick="document.getElementById('sonidoTren').play()">Tren 🚂</button>
+      <audio id="sonidoTren" src="sonidos/sonido de tren.mp3"></audio>
+    </div>
+  </div>
+</section>
+
+<!-- 🎮 Mini Juegos -->
+<section id="juego1">
+  <h2>🎮 Mini Juego 1: ¿Dónde está el perro?</h2>
+  <div class="botones juegos">
+    <button onclick="respuesta('correcto','resultado1')">🐶 Perro</button>
+    <button onclick="respuesta('incorrecto','resultado1')">🐱 Gato</button>
+    <button onclick="respuesta('incorrecto','resultado1')">🐮 Vaca</button>
+  </div>
+  <p id="resultado1"></p>
+</section>
+
+<section id="juego2">
+  <h2>🎮 Mini Juego 2: ¿Dónde está la manzana?</h2>
+  <div class="botones juegos">
+    <button onclick="respuesta('correcto','resultado2')">🍎 Manzana</button>
+    <button onclick="respuesta('incorrecto','resultado2')">🍌 Plátano</button>
+    <button onclick="respuesta('incorrecto','resultado2')">🍊 Naranja</button>
+  </div>
+  <p id="resultado2"></p>
+</section>
+
+<section id="juego3">
+  <h2>🎮 Mini Juego 3: ¿Dónde está el carro?</h2>
+  <div class="botones juegos">
+    <button onclick="respuesta('correcto','resultado3')">🚗 Carro</button>
+    <button onclick="respuesta('incorrecto','resultado3')">✈️ Avión</button>
+    <button onclick="respuesta('incorrecto','resultado3')">🚂 Tren</button>
+  </div>
+  <p id="resultado3"></p>
+</section>
+
+<!-- 🎥 Espacio para video -->
+<section>
+  <h2>🎥 Video de Aprendizaje</h2>
+  <video width="400" controls>
+    <source src="videos/cancion-de-animales.mp4" type="video/mp4"> <!-- 📌 Aquí sube tu video -->
+    Tu navegador no soporta el video.
+  </video>
+</section>
+
+<!-- 🎵 Aplauso -->
+<section>
+  <h2>👏 Aplauso</h2>
+  <button onclick="document.getElementById('aplauso').play()">👏 Aplaudir</button>
+  <audio id="aplauso" src="sonidos/aplaudir.mp3"></audio>
+</section>
+
+<script>
+  let canciones = ['musica1','musica2','musica3'];
+  let indiceCancion = 0;
+
+  function reproducirMusica() {
+    detenerTodas();
+    document.getElementById(canciones[indiceCancion]).play();
+    document.getElementById(canciones[indiceCancion]).onended = () => {
+      siguienteCancion();
+    };
+  }
+
+  function siguienteCancion() {
+    detenerTodas();
+    indiceCancion++;
+    if(indiceCancion >= canciones.length) indiceCancion = 0;
+    document.getElementById(canciones[indiceCancion]).play();
+  }
+
+  function pausarMusica() { // ✅ Nueva función de pausa
+    document.getElementById(canciones[indiceCancion]).pause();
+  }
+
+  function detenerTodas() {
+    canciones.forEach(id => {
+      const c = document.getElementById(id);
+      c.pause();
+      c.currentTime = 0;
+    });
+  }
+
+  function respuesta(opcion, resultadoId) {
+    const resultado = document.getElementById(resultadoId);
+    const aplauso = document.getElementById("aplauso");
+    if(opcion === 'correcto') {
+      resultado.innerText = "🎉 Muy bien, lo encontraste!";
+      aplauso.play();
+      lanzarConfeti();
+    } else {
+      resultado.innerText = "💡 Intenta otra vez";
+    }
+  }
+
+  // 🌈 Confeti
+  function lanzarConfeti() {
+    for (let i = 0; i < 50; i++) {
+      const confeti = document.createElement('div');
+      confeti.classList.add('confeti');
+      confeti.style.left = Math.random() * window.innerWidth + 'px';
+      confeti.style.backgroundColor = `hsl(${Math.random()*360}, 100%, 50%)`;
+      confeti.style.animationDuration = 2 + Math.random() * 3 + 's';
+      document.body.appendChild(confeti);
+      setTimeout(() => confeti.remove(), 4000);
+    }
+  }
+</script>
+</body>
+</html>
